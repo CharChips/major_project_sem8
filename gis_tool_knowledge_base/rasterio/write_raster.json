@@ -1,0 +1,28 @@
+{
+  "tool_name": "write_raster",
+  "library": "Rasterio",
+  "category": "Raster I/O",
+  "description": "Writes raster array and metadata to file.",
+  "input_type": ["Raster array", "Metadata"],
+  "output_type": ["Raster file"],
+  "parameters": [
+    {
+      "name": "output_path",
+      "type": "string",
+      "required": true,
+      "description": "Path to output raster"
+    }
+  ],
+  "used_for": [
+    "Save flood map",
+    "Save slope map",
+    "Save classified raster"
+  ],
+  "preconditions": [
+    "Metadata must match array dimensions"
+  ],
+  "postconditions": [
+    "Raster file created"
+  ],
+  "tags": ["save", "export"]
+}

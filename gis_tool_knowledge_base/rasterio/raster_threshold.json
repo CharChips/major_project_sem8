@@ -1,0 +1,27 @@
+{
+  "tool_name": "raster_threshold",
+  "library": "Rasterio",
+  "category": "Raster Analysis",
+  "description": "Applies threshold condition to classify raster values.",
+  "input_type": ["Raster array"],
+  "output_type": ["Binary raster"],
+  "parameters": [
+    {
+      "name": "threshold",
+      "type": "numeric",
+      "required": true,
+      "description": "Value used for classification"
+    }
+  ],
+  "used_for": [
+    "Identify low elevation zones",
+    "Extract high flow accumulation areas"
+  ],
+  "preconditions": [
+    "Raster loaded into memory"
+  ],
+  "postconditions": [
+    "Binary raster generated"
+  ],
+  "tags": ["classification", "threshold"]
+}

@@ -1,0 +1,72 @@
+{
+  "pattern_name": "EV Charging Station Site Suitability",
+  "workflow_type": "multi_criteria_site_suitability",
+
+  "description": "Determines optimal EV charging station locations using proximity to roads, commercial landuse, distance from existing stations, and low slope terrain. Uses only available GIS tools in the knowledge base.",
+
+  "tool_sequence": [
+    "clip",
+    "buffer",
+    "overlay",
+    "gdal_rasterize",
+    "read_raster",
+    "Slope",
+    "raster_math",
+    "raster_threshold",
+    "write_raster"
+  ],
+
+  "required_inputs": [
+    "city_boundary_vector",
+    "road_network_vector",
+    "landuse_vector",
+    "existing_charging_points",
+    "dem_raster"
+  ],
+
+  "execution_logic": {
+    
+    "1_clip_all_vectors": {
+      "tool": "clip",
+      "purpose": "Ensure all vector layers are restricted to city boundary"
+    },
+
+    "2_generate_road_proximity": {
+      "tools": ["buffer", "gdal_rasterize"],
+      "logic": "Buffer major roads (300–500m) and convert to raster suitability layer"
+    },
+
+    "3_select_priority_landuse": {
+      "tools": ["overlay", "gdal_rasterize"],
+      "logic": "Extract commercial and residential zones and rasterize"
+    },
+
+    "4_existing_station_distance": {
+      "tools": ["buffer", "gdal_rasterize"],
+      "logic": "Buffer existing stations and invert scoring (farther = higher suitability)"
+    },
+
+    "5_slope_analysis": {
+      "tools": ["Slope"],
+      "logic": "Generate slope raster from DEM; lower slope = higher suitability"
+    },
+
+    "6_weighted_combination": {
+      "tool": "raster_math",
+      "formula": "(0.35 * road_layer) + (0.30 * landuse_layer) + (0.20 * station_inverse) + (0.15 * slope_inverse)"
+    },
+
+    "7_classification": {
+      "tool": "raster_threshold",
+      "threshold_value": 0.7
+    }
+  },
+
+  "normalization_rule": "All raster layers must be resampled to same resolution and reprojected before raster_math using reproject tool if needed.",
+
+  "output": {
+    "type": "Suitability raster",
+    "format": "GeoTIFF",
+    "post_processing": "Optional polygon conversion using gdal_polygonize"
+  }
+}

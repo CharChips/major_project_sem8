@@ -1,0 +1,55 @@
+{
+  "tool_name": "gdalwarp",
+  "library": "GDAL",
+  "category": "Raster Processing",
+  "description": "Reprojects, resamples, and clips raster datasets.",
+  "input_type": ["Raster"],
+  "output_type": ["Raster"],
+  "parameters": [
+    {
+      "name": "input",
+      "type": "raster",
+      "required": true,
+      "description": "Input raster file"
+    },
+    {
+      "name": "output",
+      "type": "raster",
+      "required": true,
+      "description": "Output raster file"
+    },
+    {
+      "name": "t_srs",
+      "type": "CRS",
+      "required": false,
+      "description": "Target projection"
+    },
+    {
+      "name": "cutline",
+      "type": "vector",
+      "required": false,
+      "description": "Vector boundary to clip raster"
+    },
+    {
+      "name": "tr",
+      "type": "resolution",
+      "required": false,
+      "description": "Target pixel size"
+    }
+  ],
+  "used_for": [
+    "Reproject raster",
+    "Clip raster to boundary",
+    "Resample resolution",
+    "Align rasters"
+  ],
+  "preconditions": [
+    "Input raster must exist",
+    "Target CRS must be defined"
+  ],
+  "postconditions": [
+    "Output raster aligned to target CRS",
+    "Pixel resolution updated if specified"
+  ],
+  "tags": ["crs", "reprojection", "clip", "resample"]
+}

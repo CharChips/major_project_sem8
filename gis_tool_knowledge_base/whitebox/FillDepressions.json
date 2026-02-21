@@ -1,0 +1,27 @@
+{
+  "tool_name": "FillDepressions",
+  "library": "WhiteboxTools",
+  "category": "Hydrology Preprocessing",
+  "description": "Fills depressions (sinks) in a DEM to ensure proper flow modeling.",
+  "input_type": ["DEM raster"],
+  "output_type": ["Hydrologically corrected DEM"],
+  "parameters": [
+    {
+      "name": "dem",
+      "type": "raster",
+      "required": true,
+      "description": "Input DEM raster"
+    }
+  ],
+  "used_for": [
+    "Prepare DEM for hydrological analysis",
+    "Flood modeling"
+  ],
+  "preconditions": [
+    "DEM must be projected in metric CRS"
+  ],
+  "postconditions": [
+    "Output DEM free of artificial sinks"
+  ],
+  "tags": ["hydrology", "dem", "preprocessing", "flood"]
+}

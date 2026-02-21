@@ -1,0 +1,20 @@
+{
+  "tool_name": "clip",
+  "library": "GeoPandas",
+  "category": "Vector Extraction",
+  "description": "Clips vector data using another polygon layer.",
+  "input_type": ["Vector", "Vector"],
+  "output_type": ["Vector"],
+  "parameters": [],
+  "used_for": [
+    "Restrict analysis to Kerala boundary",
+    "Trim landuse to study area"
+  ],
+  "preconditions": [
+    "Both layers must share CRS"
+  ],
+  "postconditions": [
+    "Output only contains features inside boundary"
+  ],
+  "tags": ["clip", "boundary", "study_area"]
+}

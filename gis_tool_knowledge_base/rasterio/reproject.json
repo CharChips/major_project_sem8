@@ -1,0 +1,33 @@
+{
+  "tool_name": "reproject",
+  "library": "Rasterio",
+  "category": "Raster CRS",
+  "description": "Reprojects raster to a new coordinate reference system.",
+  "input_type": ["Raster"],
+  "output_type": ["Raster"],
+  "parameters": [
+    {
+      "name": "src_crs",
+      "type": "CRS",
+      "required": true,
+      "description": "Source CRS"
+    },
+    {
+      "name": "dst_crs",
+      "type": "CRS",
+      "required": true,
+      "description": "Destination CRS"
+    }
+  ],
+  "used_for": [
+    "Align raster CRS",
+    "Prepare DEM for analysis"
+  ],
+  "preconditions": [
+    "Source CRS defined"
+  ],
+  "postconditions": [
+    "Raster in target CRS"
+  ],
+  "tags": ["crs", "reprojection"]
+}

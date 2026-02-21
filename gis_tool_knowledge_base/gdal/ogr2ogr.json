@@ -1,0 +1,33 @@
+{
+  "tool_name": "ogr2ogr",
+  "library": "GDAL",
+  "category": "Vector Processing",
+  "description": "Converts and reprojects vector datasets.",
+  "input_type": ["Vector"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "input",
+      "type": "vector",
+      "required": true,
+      "description": "Input vector file"
+    },
+    {
+      "name": "t_srs",
+      "type": "CRS",
+      "required": false,
+      "description": "Target CRS"
+    }
+  ],
+  "used_for": [
+    "Reproject vector layer",
+    "Convert format"
+  ],
+  "preconditions": [
+    "Input vector valid"
+  ],
+  "postconditions": [
+    "Vector CRS updated"
+  ],
+  "tags": ["vector", "crs", "reprojection"]
+}

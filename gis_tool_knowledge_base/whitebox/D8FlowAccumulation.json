@@ -1,0 +1,21 @@
+{
+  "tool_name": "D8FlowAccumulation",
+  "library": "WhiteboxTools",
+  "category": "Hydrology",
+  "description": "Calculates flow accumulation based on D8 flow direction.",
+  "input_type": ["Flow direction raster"],
+  "output_type": ["Flow accumulation raster"],
+  "parameters": [],
+  "used_for": [
+    "Identify drainage channels",
+    "Flood risk modeling",
+    "Stream extraction"
+  ],
+  "preconditions": [
+    "Flow direction raster must exist"
+  ],
+  "postconditions": [
+    "Cells with high accumulation represent drainage paths"
+  ],
+  "tags": ["flow accumulation", "flood", "hydrology"]
+}

@@ -1,0 +1,21 @@
+{
+  "tool_name": "Slope",
+  "library": "WhiteboxTools",
+  "category": "Terrain Analysis",
+  "description": "Calculates slope in degrees or percent from DEM.",
+  "input_type": ["DEM raster"],
+  "output_type": ["Slope raster"],
+  "parameters": [],
+  "used_for": [
+    "Flood modeling",
+    "Suitability analysis",
+    "Terrain evaluation"
+  ],
+  "preconditions": [
+    "DEM must be projected in metric CRS"
+  ],
+  "postconditions": [
+    "Slope raster created"
+  ],
+  "tags": ["terrain", "slope"]
+}

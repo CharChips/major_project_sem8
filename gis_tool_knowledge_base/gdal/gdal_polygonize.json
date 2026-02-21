@@ -1,0 +1,27 @@
+{
+  "tool_name": "gdal_polygonize",
+  "library": "GDAL",
+  "category": "Raster to Vector",
+  "description": "Converts raster regions into vector polygons.",
+  "input_type": ["Raster"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "input",
+      "type": "raster",
+      "required": true,
+      "description": "Input raster"
+    }
+  ],
+  "used_for": [
+    "Convert flood zones to polygons",
+    "Extract classified areas"
+  ],
+  "preconditions": [
+    "Raster must be classified"
+  ],
+  "postconditions": [
+    "Vector polygons generated"
+  ],
+  "tags": ["vectorization", "classification"]
+}

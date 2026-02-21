@@ -1,0 +1,11 @@
+{
+  "tool_name": "EnsureCRSAlignment",
+  "category": "Preprocessing",
+  "description": "Ensures all raster and vector layers share the same CRS before analysis.",
+  "used_for": [
+    "Before overlay",
+    "Before raster math",
+    "Before buffering"
+  ],
+  "logic": "If CRS mismatch detected, use gdalwarp or ogr2ogr to reproject."
+}

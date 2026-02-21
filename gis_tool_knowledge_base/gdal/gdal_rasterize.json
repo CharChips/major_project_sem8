@@ -1,0 +1,40 @@
+{
+  "tool_name": "gdal_rasterize",
+  "library": "GDAL",
+  "category": "Vector to Raster",
+  "description": "Burns vector data into a raster grid.",
+  "input_type": ["Vector"],
+  "output_type": ["Raster"],
+  "parameters": [
+    {
+      "name": "input_vector",
+      "type": "vector",
+      "required": true,
+      "description": "Vector dataset"
+    },
+    {
+      "name": "attribute",
+      "type": "field",
+      "required": false,
+      "description": "Attribute to burn"
+    },
+    {
+      "name": "resolution",
+      "type": "pixel size",
+      "required": true,
+      "description": "Output raster resolution"
+    }
+  ],
+  "used_for": [
+    "Convert vector to raster",
+    "Create mask raster",
+    "Prepare river mask"
+  ],
+  "preconditions": [
+    "Vector must have valid geometry"
+  ],
+  "postconditions": [
+    "Raster grid created"
+  ],
+  "tags": ["vector", "rasterization", "mask"]
+}

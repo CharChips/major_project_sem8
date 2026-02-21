@@ -1,0 +1,21 @@
+{
+  "tool_name": "D8Pointer",
+  "library": "WhiteboxTools",
+  "category": "Hydrology",
+  "description": "Computes flow direction using D8 algorithm.",
+  "input_type": ["Hydrologically corrected DEM"],
+  "output_type": ["Flow direction raster"],
+  "parameters": [],
+  "used_for": [
+    "Flow routing",
+    "Watershed delineation",
+    "Flood analysis"
+  ],
+  "preconditions": [
+    "DEM must be depression-filled"
+  ],
+  "postconditions": [
+    "Each cell assigned flow direction"
+  ],
+  "tags": ["flow", "hydrology", "d8"]
+}
