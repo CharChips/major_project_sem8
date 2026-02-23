@@ -1,0 +1,20 @@
+{
+  "tool_name": "mask",
+  "library": "Rasterio",
+  "category": "Raster Clipping",
+  "description": "Masks raster using vector geometry.",
+  "input_type": ["Raster", "Vector geometry"],
+  "output_type": ["Clipped raster"],
+  "parameters": [],
+  "used_for": [
+    "Clip DEM to boundary",
+    "Restrict flood map to state"
+  ],
+  "preconditions": [
+    "Raster and vector must share CRS"
+  ],
+  "postconditions": [
+    "Raster cropped to vector boundary"
+  ],
+  "tags": ["clip", "mask", "boundary"]
+}

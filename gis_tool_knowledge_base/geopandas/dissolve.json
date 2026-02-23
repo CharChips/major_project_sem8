@@ -1,0 +1,27 @@
+{
+  "tool_name": "dissolve",
+  "library": "GeoPandas",
+  "category": "Geometry Aggregation",
+  "description": "Aggregates geometries based on attribute field.",
+  "input_type": ["Vector"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "by",
+      "type": "column",
+      "required": true,
+      "description": "Attribute column to group by"
+    }
+  ],
+  "used_for": [
+    "Merge flood polygons",
+    "Combine landuse classes"
+  ],
+  "preconditions": [
+    "Attribute field must exist"
+  ],
+  "postconditions": [
+    "Polygons merged"
+  ],
+  "tags": ["aggregation", "merge"]
+}

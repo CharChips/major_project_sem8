@@ -1,0 +1,28 @@
+{
+  "tool_name": "overlay",
+  "library": "GeoPandas",
+  "category": "Vector Overlay",
+  "description": "Performs geometric overlay operations between two vector layers.",
+  "input_type": ["Vector", "Vector"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "how",
+      "type": "string",
+      "required": true,
+      "description": "Operation type: intersection, union, difference"
+    }
+  ],
+  "used_for": [
+    "Find flood zones near rivers",
+    "Suitability mapping",
+    "Combine constraints"
+  ],
+  "preconditions": [
+    "Both layers must share same CRS"
+  ],
+  "postconditions": [
+    "Output contains combined geometry"
+  ],
+  "tags": ["intersection", "union", "difference", "constraint"]
+}

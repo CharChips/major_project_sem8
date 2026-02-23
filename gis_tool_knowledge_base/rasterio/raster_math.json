@@ -1,0 +1,27 @@
+{
+  "tool_name": "raster_math",
+  "library": "Rasterio",
+  "category": "Raster Algebra",
+  "description": "Performs mathematical operations between raster arrays.",
+  "input_type": ["Raster array", "Raster array"],
+  "output_type": ["Raster array"],
+  "parameters": [
+    {
+      "name": "operation",
+      "type": "string",
+      "required": true,
+      "description": "Operation type: add, multiply, logical_and"
+    }
+  ],
+  "used_for": [
+    "Combine slope and flow accumulation",
+    "Multi-criteria analysis"
+  ],
+  "preconditions": [
+    "Both rasters must have same resolution and alignment"
+  ],
+  "postconditions": [
+    "New raster array created"
+  ],
+  "tags": ["raster algebra", "combine"]
+}

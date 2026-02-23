@@ -1,0 +1,20 @@
+{
+  "tool_name": "calculate_area",
+  "library": "GeoPandas",
+  "category": "Geometry Metrics",
+  "description": "Computes area of vector geometries.",
+  "input_type": ["Vector"],
+  "output_type": ["Numeric Attribute"],
+  "parameters": [],
+  "used_for": [
+    "Compute flood zone size",
+    "Suitability ranking"
+  ],
+  "preconditions": [
+    "CRS must be projected (meters)"
+  ],
+  "postconditions": [
+    "Area column added"
+  ],
+  "tags": ["area", "metrics"]
+}

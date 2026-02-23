@@ -1,0 +1,40 @@
+{
+  "tool_name": "gdal_translate",
+  "library": "GDAL",
+  "category": "Raster Conversion",
+  "description": "Converts raster formats and extracts subsets.",
+  "input_type": ["Raster"],
+  "output_type": ["Raster"],
+  "parameters": [
+    {
+      "name": "input",
+      "type": "raster",
+      "required": true,
+      "description": "Input raster file"
+    },
+    {
+      "name": "output",
+      "type": "raster",
+      "required": true,
+      "description": "Output raster file"
+    },
+    {
+      "name": "projwin",
+      "type": "bounding box",
+      "required": false,
+      "description": "Extract spatial subset"
+    }
+  ],
+  "used_for": [
+    "Convert raster format",
+    "Extract spatial window",
+    "Prepare DEM"
+  ],
+  "preconditions": [
+    "Input raster valid"
+  ],
+  "postconditions": [
+    "Raster saved in new format"
+  ],
+  "tags": ["conversion", "subset", "format"]
+}

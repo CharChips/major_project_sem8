@@ -1,0 +1,27 @@
+{
+  "tool_name": "ExtractStreams",
+  "library": "WhiteboxTools",
+  "category": "Hydrology",
+  "description": "Extracts stream network based on flow accumulation threshold.",
+  "input_type": ["Flow accumulation raster"],
+  "output_type": ["Stream raster"],
+  "parameters": [
+    {
+      "name": "threshold",
+      "type": "numeric",
+      "required": true,
+      "description": "Minimum flow accumulation value to define stream"
+    }
+  ],
+  "used_for": [
+    "River network generation",
+    "Flood modeling"
+  ],
+  "preconditions": [
+    "Flow accumulation raster must exist"
+  ],
+  "postconditions": [
+    "Stream network raster generated"
+  ],
+  "tags": ["stream", "river", "hydrology"]
+}

@@ -1,0 +1,28 @@
+{
+  "tool_name": "read_raster",
+  "library": "Rasterio",
+  "category": "Raster I/O",
+  "description": "Reads raster data and metadata into Python.",
+  "input_type": ["Raster"],
+  "output_type": ["Raster array", "Metadata"],
+  "parameters": [
+    {
+      "name": "filepath",
+      "type": "string",
+      "required": true,
+      "description": "Path to raster file"
+    }
+  ],
+  "used_for": [
+    "Load DEM",
+    "Load slope raster",
+    "Load flow accumulation"
+  ],
+  "preconditions": [
+    "Raster file must exist"
+  ],
+  "postconditions": [
+    "Raster array loaded into memory"
+  ],
+  "tags": ["load", "read", "dem"]
+}

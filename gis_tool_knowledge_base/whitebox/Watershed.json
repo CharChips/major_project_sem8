@@ -1,0 +1,20 @@
+{
+  "tool_name": "Watershed",
+  "library": "WhiteboxTools",
+  "category": "Hydrology",
+  "description": "Delineates watershed based on flow direction and pour points.",
+  "input_type": ["Flow direction raster", "Pour point vector"],
+  "output_type": ["Watershed raster"],
+  "parameters": [],
+  "used_for": [
+    "Catchment analysis",
+    "Drainage basin modeling"
+  ],
+  "preconditions": [
+    "Flow direction raster must exist"
+  ],
+  "postconditions": [
+    "Watershed areas identified"
+  ],
+  "tags": ["watershed", "basin"]
+}

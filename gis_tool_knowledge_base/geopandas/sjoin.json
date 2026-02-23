@@ -1,0 +1,28 @@
+{
+  "tool_name": "sjoin",
+  "library": "GeoPandas",
+  "category": "Spatial Join",
+  "description": "Joins attributes from one layer to another based on spatial relationship.",
+  "input_type": ["Vector", "Vector"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "Spatial relation: intersects, contains, within"
+    }
+  ],
+  "used_for": [
+    "Assign flood zone labels",
+    "Map landuse to polygons",
+    "Combine spatial attributes"
+  ],
+  "preconditions": [
+    "CRS must match"
+  ],
+  "postconditions": [
+    "Attributes merged into base layer"
+  ],
+  "tags": ["join", "attribute", "intersects"]
+}

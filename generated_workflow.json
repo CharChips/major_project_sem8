@@ -1,0 +1,76 @@
+{
+    "workflow_name": "EV Charging Station Location",
+    "workflow_type": "Site Suitability",
+    "steps": [
+        {
+            "step_id": 1,
+            "tool": "EnsureCRSAlignment",
+            "inputs": {},
+            "parameters": {},
+            "outputs": {}
+        },
+        {
+            "step_id": 2,
+            "tool": "Slope",
+            "inputs": {
+                "DEM raster": "DEM"
+            },
+            "parameters": {},
+            "outputs": {
+                "Slope raster": "slope_raster"
+            }
+        },
+        {
+            "step_id": 3,
+            "tool": "buffer",
+            "inputs": {
+                "Vector": "existing_stations"
+            },
+            "parameters": {
+                "distance": 1000
+            },
+            "outputs": {
+                "Vector": "existing_stations_buffer"
+            }
+        },
+        {
+            "step_id": 4,
+            "tool": "overlay",
+            "inputs": {
+                "Vector": "existing_stations_buffer"
+            },
+            "parameters": {
+                "how": "intersection"
+            },
+            "outputs": {
+                "Vector": "commercial_intersection"
+            }
+        },
+        {
+            "step_id": 5,
+            "tool": "overlay",
+            "inputs": {
+                "Vector": "commercial_intersection"
+            },
+            "parameters": {
+                "how": "intersection"
+            },
+            "outputs": {
+                "Vector": "roads_intersection"
+            }
+        },
+        {
+            "step_id": 6,
+            "tool": "overlay",
+            "inputs": {
+                "Vector": "roads_intersection"
+            },
+            "parameters": {
+                "how": "difference"
+            },
+            "outputs": {
+                "Vector": "suitable_locations"
+            }
+        }
+    ]
+}

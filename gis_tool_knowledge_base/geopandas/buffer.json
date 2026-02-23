@@ -1,0 +1,28 @@
+{
+  "tool_name": "buffer",
+  "library": "GeoPandas",
+  "category": "Proximity Analysis",
+  "description": "Creates buffer zones around vector geometries.",
+  "input_type": ["Vector"],
+  "output_type": ["Vector"],
+  "parameters": [
+    {
+      "name": "distance",
+      "type": "float",
+      "required": true,
+      "description": "Buffer distance in CRS units"
+    }
+  ],
+  "used_for": [
+    "Create river influence zone",
+    "Proximity analysis",
+    "Urban planning buffers"
+  ],
+  "preconditions": [
+    "Layer must use projected CRS (meters)"
+  ],
+  "postconditions": [
+    "New polygon geometry generated"
+  ],
+  "tags": ["proximity", "river", "distance", "buffer"]
+}
